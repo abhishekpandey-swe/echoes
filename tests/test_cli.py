@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -48,3 +49,25 @@ def test_play_py_list_json_stdout_only(tmp_path):
     assert "echoes" in data
     assert "summary" in data
     assert len(data["echoes"]) > 0
+
+
+def test_play_py_loads_example_pack_via_pack_and_env(tmp_path):
+    repo_root = Path(__file__).resolve().parents[1]
+    expected_id = "echo_juniper_001"
+
+    for args, env in [
+        (["--pack", "examples/custom-pack"], None),
+        ([], {**os.environ, "ECHOES_PACK": "examples/custom-pack"}),
+    ]:
+        save = tmp_path / "example.json"
+        proc = subprocess.run(
+            [sys.executable, "play.py", "--save", str(save), *args, "list", "--json"],
+            cwd=repo_root,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        assert proc.stderr == ""
+        data = json.loads(proc.stdout)
+        assert [echo["id"] for echo in data["echoes"]] == [expected_id]

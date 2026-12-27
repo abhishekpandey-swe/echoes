@@ -30,3 +30,4 @@ Other checks (if relevant): `node --check src/echoes_cli/web/app.js`, browser sm
 - [ ] No secrets, personal data, or unlicensed third-party assets included.
 - [ ] For UI changes, I included screenshots/GIF and noted browser(s) tested.
 - [ ] For content changes, I ran `py tools/validate_content.py <pack>` and noted license/attribution.
+- [ ] Every commit includes a `Signed-off-by:` trailer (`git commit -s`; see the [DCO section](CONTRIBUTING.md#developer-certificate-of-origin-dco)).

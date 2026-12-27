@@ -25,15 +25,18 @@ py -m pip install -e .
 echoes list --json
 echoes-serve --port 8765
 ```
+
 ## Developer Certificate of Origin (DCO)
 
-All commits must include a `Signed-off-by:` trailer certifying that you have the right to submit the contribution under the project's licensing terms (see [DCO 1.1](https://developercertificate.org/)). Because `echoes` uses split licensing (`MIT` for code/tooling and `CC BY 4.0` for narrative/content/design docs, as noted in `## Licensing of contributions` above), signing off confirms you have the right to contribute under the applicable license.
+All commits must include a `Signed-off-by:` trailer certifying that you have the right to submit the contribution under the project's licensing terms (see [DCO 1.1](https://developercertificate.org/)). Because `echoes` uses split licensing (`MIT` for code/tooling and `CC BY 4.0` for narrative/content/design docs, as noted in [Licensing of contributions](#licensing-of-contributions) below), signing off confirms you have the right to contribute under the applicable license.
 
 Commit with `-s` to add the trailer automatically:
 
 ```bash
 git commit -s -m "Your commit message"
 ```
+
+The `DCO` check runs on pull requests and requires every commit in the PR to be signed off. Existing merged commits are grandfathered.
 
 ## Licensing of contributions
 

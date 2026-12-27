@@ -16,7 +16,7 @@ You inherit an old phone that still receives messages from 1998 — echoes from 
 > **Status:** Playable local prototype (CLI + browser). Core game logic is tested and content-driven; Unity mobile client is the next build target.
 
 <!-- status:start -->
-**Current release:** [v0.2.0](https://github.com/ambujbansal/echoes/releases/tag/v0.2.0) · **Tests:** 23 passing · **Pilot pack:** 5 echoes / 5 locations · [Changelog](CHANGELOG.md)
+**Current release:** [v0.2.0](https://github.com/ambujbansal/echoes/releases/tag/v0.2.0) · **Tests:** 26 passing · **Pilot pack:** 5 echoes / 5 locations · [Changelog](CHANGELOG.md)
 <!-- status:end -->
 
 ## Quickstart

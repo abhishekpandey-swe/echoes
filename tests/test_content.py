@@ -17,3 +17,15 @@ def test_resolve_pack_dir_finds_default_pack():
 def test_resolve_pack_dir_honors_env_var(monkeypatch):
     monkeypatch.setenv("ECHOES_PACK", "content/city-packs/pilot-city")
     assert resolve_pack_dir().name == "pilot-city"
+
+
+def test_example_custom_pack_valid():
+    pack = load_city_pack("examples/custom-pack")
+    assert validate_pack(pack) == []
+    assert len(pack["echoes"]) == 1
+    assert len(pack["locations"]) == 1
+
+
+def test_resolve_pack_dir_honors_example_pack(monkeypatch):
+    monkeypatch.setenv("ECHOES_PACK", "examples/custom-pack")
+    assert resolve_pack_dir().name == "custom-pack"
