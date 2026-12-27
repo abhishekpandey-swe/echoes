@@ -211,6 +211,8 @@ The Python core is intentionally deterministic and engine-agnostic so it can be 
 
 ## Roadmap
 
+For the high-level goals and gate criteria behind this roadmap, see [Milestones & Path Ahead](docs/MILESTONES.md).
+
 - [x] Design docs, wireframes, agile plan
 - [x] Content schema + pilot content pack
 - [x] Core rules: scheduler, unlocks, tone/endings, save

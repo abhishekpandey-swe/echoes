@@ -17,6 +17,8 @@ This plan translates the PDF design into an **agile, incremental delivery plan**
 
 **Recommended immediate path:** build a 15-echo vertical slice first (G0/G1), validate on real devices and with closed beta testers, then commit to full 60-echo production.
 
+> For the timeline-free, high-level milestone gates and decision rules, see [MILESTONES.md](MILESTONES.md).
+
 ---
 
 ## 2. Scope Baseline (From PDFs)
