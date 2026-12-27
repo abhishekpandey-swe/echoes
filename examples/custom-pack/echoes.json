@@ -1,0 +1,33 @@
+[
+  {
+    "id": "echo_juniper_001",
+    "day_index": 1,
+    "act": 1,
+    "district": "Old Town",
+    "location_id": "loc_juniper_square",
+    "title": "The Unsent Letter",
+    "preview": "Someone left a letter beneath the old square bench.",
+    "full_memory": "A handwritten letter rests beneath the bench. Its author returned every evening, hoping someone would come back. The final line reads: I kept the light on.",
+    "standard_memory": "A letter beneath the bench mentions someone who never returned.",
+    "choices": [
+      {
+        "id": "juniper_comfort",
+        "tone": "comfort",
+        "text": "Some goodbyes take longer than others.",
+        "flags": ["juniper_compassion"]
+      },
+      {
+        "id": "juniper_confront",
+        "tone": "confront",
+        "text": "Who was the letter really meant for?",
+        "flags": ["juniper_truth"]
+      },
+      {
+        "id": "juniper_silence",
+        "tone": "silence",
+        "text": "Fold the letter and leave it where it was.",
+        "flags": ["juniper_silence"]
+      }
+    ]
+  }
+]

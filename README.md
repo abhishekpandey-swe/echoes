@@ -68,10 +68,69 @@ Then open `http://127.0.0.1:8765`. The **Map** tab asks for browser location onl
 - **Preview in the browser:** [Open the landing page](https://ambujbansal.github.io/echoes/) to inspect the walkthrough, feature overview, wireframes, and roadmap without setting up Python.
 - **Local browser prototype:** `py serve.py --port 8765` starts the zero-dependency interactive UI; open `http://127.0.0.1:8765`.
 - **Automation & JSON:** `py play.py list --json` (or `echoes list --json` after installing) prints a single JSON object to stdout — ideal for bots, dashboards, tests, or web integrations. Entries match each echo and its live status; the sample below is abridged to one echo:
+
   ```json
   {"echoes": [{"id": "echo_001", "day_index": 1, "title": "The Broken Clock", "district": "Old Quarter", "status": "available"}], "summary": {"tokens": 0, "completed": 0, "ending": "preservation"}}
   ```
-- **Custom city packs:** point `--pack PATH` or the `ECHOES_PACK` environment variable at a pack folder; wheels bundle the pilot pack by default. A minimal copyable pack example is tracked in [issue #11](https://github.com/ambujbansal/echoes/issues/11).
+
+### Custom city packs
+
+Echoes supports custom city packs. A pack is a directory containing two JSON files:
+
+- `locations.json` — the locations and their coordinates.
+- `echoes.json` — the narrative echoes, including their location references and response choices.
+
+A minimal working example is available in [`examples/custom-pack/`](examples/custom-pack/). It contains one sample location and one echo, so you can use it as a starting point for your own city pack.
+
+**1. Validate your pack**
+
+From the repository root, run:
+
+```powershell
+py tools/validate_content.py examples/custom-pack
+```
+
+A successful validation reports the pack directory and the number of locations and echoes.
+
+**2. Load it with the CLI**
+
+Pass the pack directory using `--pack`:
+
+```powershell
+py play.py --pack examples/custom-pack list
+```
+
+**3. Select it using `ECHOES_PACK`**
+
+You can also configure the pack directory through an environment variable:
+
+```powershell
+$env:ECHOES_PACK = (Resolve-Path examples/custom-pack).Path
+py play.py list
+Remove-Item Env:ECHOES_PACK
+```
+
+**4. Load it in the browser prototype**
+
+The browser server accepts the same `--pack` option:
+
+```powershell
+py serve.py --pack examples/custom-pack --port 8765
+```
+
+Then open `http://127.0.0.1:8765`.
+
+On macOS or Linux, replace `py` with `python3` and use the equivalent shell syntax for setting environment variables.
+
+**Creating and publishing your own pack**
+
+Replace the example coordinates and fictional narrative with content for your own locations. Make sure you have permission to use and publish the locations, stories, images, and other assets you include.
+
+Original contributed city-pack content is licensed under **CC BY 4.0**. Provide appropriate attribution, indicate changes where applicable, and document third-party assets and their licenses in [`ATTRIBUTION.md`](ATTRIBUTION.md).
+
+Read the [custom pack and remix FAQ](CONTRIBUTING.md#can-i-remix-or-publish-my-own-city-pack) for more details about creating, remixing, and publishing city packs.
+
+Wheels built from this repository bundle the pilot city pack by default. Set `ECHOES_PACK` to select a custom pack directory when running an installed package.
 
 ### Install as console commands (optional)
 
@@ -83,7 +142,7 @@ echoes list
 echoes-serve --port 8765
 ```
 
-On macOS/Linux use `python3 -m pip install -e .`. Wheels built from this repo bundle the pilot city pack automatically; set `ECHOES_PACK` to point at a custom pack directory.
+On macOS/Linux use `python3 -m pip install -e .`.
 
 ## What works now
 
@@ -117,6 +176,7 @@ More: [Inbox](docs/wireframes/01_inbox.png) · [Map](docs/wireframes/02_map.png)
 src/echoes_core/      # engine-agnostic game rules (scheduler, unlocks, tone/endings, save)
 src/echoes_cli/       # CLI, local web server, and browser UI assets
 content/              # content schemas and pilot city pack
+examples/             # example custom city packs
 tools/                # content validation and demo/social asset generators
 docs/                 # GDD, brief, agile plan, wireframes, GitHub Pages landing page
 game/                 # planned Unity client placeholder (see game/README.md)
@@ -164,7 +224,7 @@ Contributions are welcome — especially playtesting feedback, narrative/content
 
 Thanks to [@Song-d-s](https://github.com/Song-d-s) for the first merged community contribution: [`--json` output for `list`](https://github.com/ambujbansal/echoes/pull/6), and to [@YoussefChlih](https://github.com/YoussefChlih) for [keyboard focus management and toast announcements](https://github.com/ambujbansal/echoes/pull/12) in the browser prototype.
 
-Community city packs are welcome under the [remix FAQ](CONTRIBUTING.md#can-i-remix-or-publish-my-own-city-pack); a minimal copyable pack example is tracked in [issue #11](https://github.com/ambujbansal/echoes/issues/11). Contributed packs and credits will be listed here and on the landing page as they land.
+Community city packs are welcome under the [remix FAQ](CONTRIBUTING.md#can-i-remix-or-publish-my-own-city-pack). Contributed packs and credits will be listed here and on the landing page as they land.
 
 ## License
 
