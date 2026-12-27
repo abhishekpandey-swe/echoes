@@ -230,6 +230,7 @@ For the high-level goals and gate criteria behind this roadmap, see [Milestones 
 Contributions are welcome — especially playtesting feedback, narrative/content ideas, accessibility, and Unity/mobile work.
 
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup and licensing details.
+- See [Milestones & Path Ahead](docs/MILESTONES.md) and the [Task Board](docs/TASKS.md) for the high-level plan and claimable work.
 - Join [Discussions](https://github.com/ambujbansal/echoes/discussions) for roadmap conversations, playtest notes ([#10](https://github.com/ambujbansal/echoes/discussions/10)), and questions.
 - Look for issues labeled [`good first issue`](https://github.com/ambujbansal/echoes/labels/good%20first%20issue) or [`help wanted`](https://github.com/ambujbansal/echoes/labels/help%20wanted).
 - Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).

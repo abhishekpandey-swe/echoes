@@ -100,6 +100,7 @@ M3  Proof of product        ->  M4  Proof of business & scale
 - **Detailed sprint/execution plan and risk register:** [`Echoes_Agile_Implementation_Plan.md`](Echoes_Agile_Implementation_Plan.md)
 - **Browser location loop design:** [`Phase_2_Location_Loop_Plan.md`](Phase_2_Location_Loop_Plan.md)
 - **Open-source publishing & community plan:** [`OPEN_SOURCE_GITHUB_PLAN.md`](OPEN_SOURCE_GITHUB_PLAN.md)
+- **Claimable tasks derived from these milestones:** [`TASKS.md`](TASKS.md)
 - **Planned native client layout:** [`../game/README.md`](../game/README.md)
 
 This is a living document: update the status anchor and each milestone's "Current state" when a gate is cleared.
