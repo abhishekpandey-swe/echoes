@@ -97,6 +97,7 @@ M3  Proof of product        ->  M4  Proof of business & scale
 
 - **Current release and working features:** [`../README.md`](../README.md), [`../CHANGELOG.md`](../CHANGELOG.md)
 - **Phone playtesting today:** [`MOBILE_WEB.md`](MOBILE_WEB.md)
+- **M1 evidence tracker and recruitment copy:** [`PLAYTEST_FINDINGS.md`](PLAYTEST_FINDINGS.md)
 - **Detailed sprint/execution plan and risk register:** [`Echoes_Agile_Implementation_Plan.md`](Echoes_Agile_Implementation_Plan.md)
 - **Browser location loop design:** [`Phase_2_Location_Loop_Plan.md`](Phase_2_Location_Loop_Plan.md)
 - **Open-source publishing & community plan:** [`OPEN_SOURCE_GITHUB_PLAN.md`](OPEN_SOURCE_GITHUB_PLAN.md)

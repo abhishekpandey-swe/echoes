@@ -1,0 +1,77 @@
+# M1 Playtest Findings & Go/No-Go Log
+
+**Purpose:** evidence tracker for milestone M1 (Proof of the loop), owned by [#19](https://github.com/ambujbansal/echoes/issues/19). This complements the non-technical playtest prompt/form being prepared in [#15](https://github.com/ambujbansal/echoes/issues/15).
+
+**Target:** 5–10 real-device playtesters of v0.2.2 (or newer) using [`MOBILE_WEB.md`](MOBILE_WEB.md). Do not start M2 (Unity) until a decision is recorded below.
+
+---
+
+## What M1 must answer
+
+1. **Comprehension:** Can a new player receive an echo, understand the unlock paths, respond, and see their progress without explanation?
+2. **Location friction:** Do browser permissions, HTTPS, GPS accuracy, and physical travel feel acceptable — or do they stop the player?
+3. **Emotional pull:** Does the 1998/Mara premise make the player want echo 6 and the next day's message?
+4. **Pacing & return intent:** Given one echo per day, would they come back tomorrow?
+5. **Privacy comfort:** Are they comfortable granting location access for this kind of game?
+
+## Go / no-go rule for M2
+
+| Outcome | Evidence | Next move |
+|---|---|---|
+| **Proceed to M2** | Most testers (target ≥ 4 of 5–10) finish the 5-echo loop using demo visit or real GPS, find the premise intriguing, want to continue, and no privacy/clarity blocker is repeated | Open/claim #4 (Unity scaffold) and #20 (device harness); begin C# port |
+| **Adjust the loop first** | Drop-off is concentrated in explainable friction (HTTPS setup, permissions, onboarding, daily pacing) rather than the story | Fix the browser prototype and docs, then re-run a short playtest round before Unity |
+| **Rethink / pivot** | Players finish easily but don't care about the story, won't travel, or reject location sharing | Revisit premise and format before spending time on a native client |
+
+---
+
+## Recruitment copy (share as-is)
+
+> I'm building an open-source location-based mystery called **Echoes of Yesterday** — you inherit an old phone that receives messages from 1998 tied to places in your city. The 5-echo prototype is playable on your phone right now (no install from a store; it opens in your browser and can be added to your home screen).
+>
+> Preview: https://ambujbansal.github.io/echoes/
+> Phone setup: https://github.com/ambujbansal/echoes/blob/main/docs/MOBILE_WEB.md
+> Feedback form / Discussion: https://github.com/ambujbansal/echoes/discussions/10
+>
+> If you try it, I'd love 5 minutes of honest feedback: where you got stuck, whether the GPS or demo visit worked, whether the story made you want echo 6, and anything that felt like a chore. No pressure to finish all five — stopping points are the most useful data.
+
+*Prerequisite for real GPS: an HTTPS URL for the local server (e.g. `cloudflared tunnel --url http://127.0.0.1:8765`); plain LAN HTTP supports demo visit only.*
+
+---
+
+## Results table
+
+Fill one row per playtester. Keep quotes verbatim; note the exact step where someone stopped.
+
+| # | Device / browser | GPS mode (HTTPS / demo) | Echoes completed | Where they stopped | Accuracy / friction notes | Wants echo 6? | Verbatim highlight |
+|---|---|---|---|---|---|---|---|
+| 1 | | | | | | | |
+| 2 | | | | | | | |
+| 3 | | | | | | | |
+| 4 | | | | | | | |
+| 5 | | | | | | | |
+| 6 | | | | | | | |
+| 7 | | | | | | | |
+| 8 | | | | | | | |
+| 9 | | | | | | | |
+| 10 | | | | | | | |
+
+**Recurring friction themes:** _(fill as reports arrive)_
+
+**Positive signals:** _(fill as reports arrive)_
+
+---
+
+## Decision log
+
+| Date | Reports collected | Decision (proceed / adjust / rethink) | Evidence & reasoning | Owner |
+|---|---|---|---|---|
+| | | | | |
+
+---
+
+## Related
+
+- [Milestones & Path Ahead](MILESTONES.md) — M1 gate definition
+- [Task Board](TASKS.md) — #19 (this tracker), #15 (playtest kit), #13 (Firefox verification)
+- [Mobile Web Playtest Guide](MOBILE_WEB.md) — setup and phone checklist
+- [Discussion #10](https://github.com/ambujbansal/echoes/discussions/10) — playtest notes and early feedback
