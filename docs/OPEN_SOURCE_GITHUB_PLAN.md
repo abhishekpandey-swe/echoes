@@ -10,13 +10,13 @@
 - Original narrative content, city packs, docs, and art: CC BY 4.0 (`LICENSE-CONTENT`)
 - Third-party assets: original licenses listed in `ATTRIBUTION.md`
 
-## Distribution status (v0.2.x)
+## Distribution status (v0.2.2)
 
 - [x] Public repo with README, roadmap, changelog, and contribution guide
 - [x] GitHub Actions CI: pytest, content validation, docs status check, package smoke test
 - [x] Issue/PR forms, PR template, CODEOWNERS, labeler, welcome/claim guidance, stale nudges, DCO check, and `tools/triage_report.py`
 - [x] Issue/PR templates, Code of Conduct, security policy, and attribution notes
-- [x] GitHub Releases `v0.1.0`, `v0.1.1`, `v0.1.2`, `v0.2.0` with wheel assets on `v0.1.2` and `v0.2.0`
+- [x] GitHub Releases `v0.1.0`, `v0.1.1`, `v0.1.2`, `v0.2.0`, `v0.2.2` with wheel assets on `v0.1.2`, `v0.2.0`, and `v0.2.2`
 - [x] Community PRs merged: #6 (`--json` list), #12 (keyboard focus/toast announcements), #14 (custom city pack example, closes #11)
 - [x] Phase 2 browser location loop: schematic map, on-demand browser geolocation, accessible pins/list, server-side proximity enforcement (`docs/Phase_2_Location_Loop_Plan.md`)
 - [x] Mobile-web PWA pass: responsive phone layout, installable manifest/icons, offline UI shell, HTTPS GPS guide and phone playtest checklist (`docs/MOBILE_WEB.md`)

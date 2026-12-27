@@ -4,15 +4,22 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [v0.2.2] - 2026-12-27
+
+**Community polish, custom pack example, contributor automation, and mobile-web PWA**
+
 ### Added
 
 - Minimal custom city pack in `examples/custom-pack/` plus README guidance for `--pack`, `ECHOES_PACK`, validation, browser usage, and licensing in [PR #14](https://github.com/ambujbansal/echoes/pull/14) by [@8Ashwinee](https://github.com/8Ashwinee) (closes #11).
 - Mobile-web pass: installable PWA manifest and 192/512 icons, offline UI shell service worker (never caches `/api/*`), small-screen responsive layout with safe-area insets, and `docs/MOBILE_WEB.md` (LAN play, HTTPS tunnel for phone GPS, install steps, playtest checklist).
+- Contributor triage automation: issue/PR forms, PR template, CODEOWNERS, path-based labeler, welcome/claim guidance, stale nudges, DCO sign-off check, and `tools/triage_report.py`.
+- Regression tests for example-pack validation and CLI loading (`--pack` / `ECHOES_PACK`) plus PWA asset checks, bringing the suite to 28 tests.
 
 ### Changed
 
 - Browser geolocation errors now explain the HTTPS requirement on insecure LAN origins; offline shell shows a clear "local server unavailable" notice.
 - Browser prototype keyboard focus and announcements improved in [PR #12](https://github.com/ambujbansal/echoes/pull/12) by [@YoussefChlih](https://github.com/YoussefChlih): focus moves to the echo detail heading after selection and responses, to the first enabled response choice after unlocking, echo-list focus rings sit inside the item, and toast announcements use `aria-atomic` and clear after hiding. Follow-up Firefox verification is tracked in #13.
+- Branch protection on `main` requires PRs, an up-to-date Python 3.10-3.13 CI matrix, and DCO sign-off (existing merged commits are grandfathered).
 
 ## [v0.2.0] - 2026-12-20
 
@@ -98,7 +105,8 @@ First public prototype release: a playable local slice of *Echoes of Yesterday*.
 - GitHub Actions CI for tests and content validation.
 - Project docs: GDD, project brief, agile implementation plan, wireframes, and a 1280x640 social preview.
 
-[Unreleased]: https://github.com/ambujbansal/echoes/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/ambujbansal/echoes/compare/v0.2.2...HEAD
+[v0.2.2]: https://github.com/ambujbansal/echoes/compare/v0.2.0...v0.2.2
 [v0.2.0]: https://github.com/ambujbansal/echoes/compare/v0.1.2...v0.2.0
 [v0.1.2]: https://github.com/ambujbansal/echoes/releases/tag/v0.1.2
 [v0.1.1]: https://github.com/ambujbansal/echoes/releases/tag/v0.1.1
