@@ -306,6 +306,9 @@ function haversineM(lat1, lon1, lat2, lon2) {
 }
 
 function geolocationMessage(error) {
+  if (!window.isSecureContext) {
+    return 'Real GPS needs HTTPS (or localhost). Open the app over an HTTPS tunnel, or use demo visit.';
+  }
   if (error.code === 1) return 'Location permission denied. Use demo visit or allow location access.';
   if (error.code === 2) return 'Location unavailable. Try again or use demo visit.';
   if (error.code === 3) return 'Location request timed out. Try again or use demo visit.';
@@ -467,5 +470,18 @@ document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click
 }));
 
 refresh().catch(error => {
+  document.getElementById('screenContent').innerHTML = `
+    <div class="empty">
+      <div class="eyebrow">OFFLINE</div>
+      <h2>Local server unavailable</h2>
+      <p class="muted">The app shell is cached, but saves and game rules live on the local Python server. Start it with <code>py serve.py --host 0.0.0.0 --port 8765</code>, then reopen this app.</p>
+    </div>`;
   document.getElementById('detailContent').textContent = error.message;
 });
+
+// Cache only the static UI shell; /api/* always goes to the local server.
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => { /* offline shell is optional */ });
+  });
+}

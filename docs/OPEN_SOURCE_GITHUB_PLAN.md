@@ -19,6 +19,7 @@
 - [x] GitHub Releases `v0.1.0`, `v0.1.1`, `v0.1.2`, `v0.2.0` with wheel assets on `v0.1.2` and `v0.2.0`
 - [x] Community PRs merged: #6 (`--json` list), #12 (keyboard focus/toast announcements), #14 (custom city pack example, closes #11)
 - [x] Phase 2 browser location loop: schematic map, on-demand browser geolocation, accessible pins/list, server-side proximity enforcement (`docs/Phase_2_Location_Loop_Plan.md`)
+- [x] Mobile-web PWA pass: responsive phone layout, installable manifest/icons, offline UI shell, HTTPS GPS guide and phone playtest checklist (`docs/MOBILE_WEB.md`)
 - [x] GitHub Pages landing page at <https://ambujbansal.github.io/echoes/> (served from `/docs`)
 - [x] Discussions enabled, welcome/roadmap/playtest threads, and pinned welcome issue #9
 - [x] Starter issues labeled `good first issue` / `help wanted`; `examples/custom-pack/` now provides the minimal custom `ECHOES_PACK` example

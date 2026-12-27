@@ -132,3 +132,39 @@ def test_static_shell_is_accessible(server):
         script = response.read().decode("utf-8")
     assert "navigator.geolocation" in script
     assert "map-canvas" in script
+
+
+def test_pwa_manifest_and_icons_are_served(server):
+    with urllib.request.urlopen(f"{server}/manifest.webmanifest", timeout=10) as response:
+        assert "application/manifest+json" in response.headers["Content-Type"]
+        manifest = json.loads(response.read().decode("utf-8"))
+    assert manifest["name"] == "Echoes of Yesterday"
+    assert manifest["display"] == "standalone"
+    assert manifest["start_url"] == "/"
+    assert {icon["sizes"] for icon in manifest["icons"]} == {"192x192", "512x512"}
+
+    for icon in manifest["icons"]:
+        with urllib.request.urlopen(f"{server}{icon['src']}", timeout=10) as response:
+            assert response.headers["Content-Type"] == "image/png"
+            assert response.read().startswith(b"\x89PNG\r\n\x1a\n")
+
+    with urllib.request.urlopen(f"{server}/sw.js", timeout=10) as response:
+        assert "application/javascript" in response.headers["Content-Type"]
+        assert response.headers["Cache-Control"] == "no-cache"
+        worker = response.read().decode("utf-8")
+    assert "url.pathname.startsWith('/api/')" in worker
+    assert "manifest.webmanifest" in worker
+
+
+def test_index_and_script_wire_up_mobile_web(server):
+    with urllib.request.urlopen(f"{server}/", timeout=10) as response:
+        html = response.read().decode("utf-8")
+    assert 'rel="manifest" href="/manifest.webmanifest"' in html
+    assert 'rel="apple-touch-icon"' in html
+    assert 'name="theme-color"' in html
+    assert "viewport-fit=cover" in html
+
+    with urllib.request.urlopen(f"{server}/app.js", timeout=10) as response:
+        script = response.read().decode("utf-8")
+    assert "navigator.serviceWorker.register('/sw.js')" in script
+    assert "Real GPS needs HTTPS" in script

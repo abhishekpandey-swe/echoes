@@ -4,13 +4,15 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-### Changed
-
-- Browser prototype keyboard focus and announcements improved in [PR #12](https://github.com/ambujbansal/echoes/pull/12) by [@YoussefChlih](https://github.com/YoussefChlih): focus moves to the echo detail heading after selection and responses, to the first enabled response choice after unlocking, echo-list focus rings sit inside the item, and toast announcements use `aria-atomic` and clear after hiding. Follow-up Firefox verification is tracked in #13.
-
 ### Added
 
 - Minimal custom city pack in `examples/custom-pack/` plus README guidance for `--pack`, `ECHOES_PACK`, validation, browser usage, and licensing in [PR #14](https://github.com/ambujbansal/echoes/pull/14) by [@8Ashwinee](https://github.com/8Ashwinee) (closes #11).
+- Mobile-web pass: installable PWA manifest and 192/512 icons, offline UI shell service worker (never caches `/api/*`), small-screen responsive layout with safe-area insets, and `docs/MOBILE_WEB.md` (LAN play, HTTPS tunnel for phone GPS, install steps, playtest checklist).
+
+### Changed
+
+- Browser geolocation errors now explain the HTTPS requirement on insecure LAN origins; offline shell shows a clear "local server unavailable" notice.
+- Browser prototype keyboard focus and announcements improved in [PR #12](https://github.com/ambujbansal/echoes/pull/12) by [@YoussefChlih](https://github.com/YoussefChlih): focus moves to the echo detail heading after selection and responses, to the first enabled response choice after unlocking, echo-list focus rings sit inside the item, and toast announcements use `aria-atomic` and clear after hiding. Follow-up Firefox verification is tracked in #13.
 
 ## [v0.2.0] - 2026-12-20
 

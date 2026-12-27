@@ -24,10 +24,12 @@ def _json(handler: BaseHTTPRequestHandler, status: int, payload: dict):
     handler.wfile.write(body)
 
 
-def _bytes(handler: BaseHTTPRequestHandler, status: int, body: bytes, content_type: str):
+def _bytes(handler: BaseHTTPRequestHandler, status: int, body: bytes, content_type: str, headers: dict | None = None):
     handler.send_response(status)
     handler.send_header("Content-Type", content_type)
     handler.send_header("Content-Length", str(len(body)))
+    for key, value in (headers or {}).items():
+        handler.send_header(key, value)
     handler.end_headers()
     handler.wfile.write(body)
 
@@ -72,6 +74,10 @@ def build_handler(pack_dir: str | None, save_path: str):
                 "/index.html": ("index.html", "text/html; charset=utf-8"),
                 "/styles.css": ("styles.css", "text/css; charset=utf-8"),
                 "/app.js": ("app.js", "application/javascript; charset=utf-8"),
+                "/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json; charset=utf-8"),
+                "/sw.js": ("sw.js", "application/javascript; charset=utf-8"),
+                "/icon-192.png": ("icon-192.png", "image/png"),
+                "/icon-512.png": ("icon-512.png", "image/png"),
             }
             if path not in allowed:
                 return False
@@ -79,7 +85,8 @@ def build_handler(pack_dir: str | None, save_path: str):
             file_path = WEB_DIR / name
             if not file_path.exists():
                 return False
-            _bytes(self, 200, file_path.read_bytes(), ctype)
+            no_cache = {"Cache-Control": "no-cache"} if path in ("/index.html", "/sw.js", "/manifest.webmanifest") else None
+            _bytes(self, 200, file_path.read_bytes(), ctype, no_cache)
             return True
 
         def do_GET(self):

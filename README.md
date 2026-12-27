@@ -16,7 +16,7 @@ You inherit an old phone that still receives messages from 1998 — echoes from 
 > **Status:** Playable local prototype (CLI + browser). Core game logic is tested and content-driven; Unity mobile client is the next build target.
 
 <!-- status:start -->
-**Current release:** [v0.2.0](https://github.com/ambujbansal/echoes/releases/tag/v0.2.0) · **Tests:** 26 passing · **Pilot pack:** 5 echoes / 5 locations · [Changelog](CHANGELOG.md)
+**Current release:** [v0.2.0](https://github.com/ambujbansal/echoes/releases/tag/v0.2.0) · **Tests:** 28 passing · **Pilot pack:** 5 echoes / 5 locations · [Changelog](CHANGELOG.md)
 <!-- status:end -->
 
 ## Quickstart
@@ -58,6 +58,16 @@ py serve.py --port 8765
 ```
 
 Then open `http://127.0.0.1:8765`. The **Map** tab asks for browser location only when you press **Use my location**, shows your distance to each echo, and keeps a keyboard-accessible location list plus a demo-visit fallback when permission is denied.
+
+### Play on your phone (mobile web)
+
+The browser prototype is an installable PWA with a responsive small-screen layout and cached offline app shell:
+
+```text
+py serve.py --host 0.0.0.0 --port 8765
+```
+
+Open `http://<your-PC-IP>:8765` on the same Wi-Fi for demo play, or put the server behind an HTTPS tunnel (`cloudflared tunnel --url http://127.0.0.1:8765`) for real phone GPS — browsers block geolocation on plain LAN HTTP. See the [mobile web playtest guide](docs/MOBILE_WEB.md) for install steps, HTTPS options, and a phone checklist.
 
 ### 17-second walkthrough
 
@@ -152,6 +162,7 @@ On macOS/Linux use `python3 -m pip install -e .`.
 - **Save/resume:** local JSON save with atomic writes and versioned migration support.
 - **Two interfaces:** interactive CLI (`play.py`) and local web prototype (`serve.py`).
 - **Location-first browser map:** schematic map built from pack coordinates, browser geolocation with accuracy and distance, and a demo-visit fallback when permission is denied.
+- **Mobile-web PWA:** responsive phone layout, installable web app manifest/icons, cached offline UI shell, and HTTPS GPS guidance ([guide](docs/MOBILE_WEB.md)).
 - **Accessible by default:** skip link, visible focus rings, arrow-key echo list, `aria-live` status messages, and a text location list that mirrors every map pin.
 - **Scriptable output:** `py play.py list --json` (or `echoes list --json`) prints echo status and summary as JSON for tooling.
 - **Automated tests:** core rules and CLI output are covered by pytest and run in CI on every push.
@@ -206,6 +217,7 @@ The Python core is intentionally deterministic and engine-agnostic so it can be 
 - [x] Playable local prototype (CLI + browser)
 - [x] v0.1.x releases: pilot slice, landing page + walkthrough, installable package, community `--json` list mode ([changelog](CHANGELOG.md))
 - [x] Browser map + geolocation with accessible fallback (Phase 2)
+- [x] Installable mobile-web PWA with small-screen layout and HTTPS GPS guide
 - [ ] Unity project scaffold (Android/iOS)
 - [ ] Native GPS location adapter + map UI
 - [ ] AR memory reveal + non-AR fallback

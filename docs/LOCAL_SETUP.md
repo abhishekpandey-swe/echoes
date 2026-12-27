@@ -54,6 +54,8 @@ py serve.py --port 8765
 
 Open `http://127.0.0.1:8765` to test the pilot echo flow in a browser. Use the **Map** tab to request browser geolocation, compare your distance with each echo's 40 m radius, and unlock with GPS or the demo-visit fallback.
 
+To play on a phone over Wi-Fi, start with `py serve.py --host 0.0.0.0 --port 8765` and open `http://<your-PC-IP>:8765`. Real GPS requires HTTPS (e.g. `cloudflared tunnel --url http://127.0.0.1:8765`); see [docs/MOBILE_WEB.md](MOBILE_WEB.md) for installation and the phone playtest checklist.
+
 ## Run without launchers (module form)
 
 ```text

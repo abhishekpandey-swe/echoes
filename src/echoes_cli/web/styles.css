@@ -13,6 +13,7 @@
   --ok: #78aa6e;
 }
 * { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: "Segoe UI", Georgia, serif;
@@ -105,4 +106,36 @@ body {
 .map-list-item.active { border-color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); }
 .map-list-item:hover { border-color: var(--amber-dim); }
 @media (max-width: 1100px) { .app { grid-template-columns: 1fr; } .workspace { grid-template-columns: 1fr; } .phone-screen { width: 100%; max-width: 390px; } }
+@media (max-width: 720px) {
+  .app { padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); gap: 12px; }
+  .sidebar { padding: 14px; }
+  .brand h1 { font-size: 24px; }
+  .brand .muted { font-size: 13px; margin: 4px 0 0; }
+  .stats { margin: 12px 0; gap: 6px; }
+  .stat { padding: 8px; }
+  .stat .value { font-size: 17px; }
+  .echo-list { flex-direction: row; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x proximity; }
+  .echo-item { flex: 0 0 210px; scroll-snap-align: start; }
+  .sidebar-actions { margin-top: 10px; }
+  .sidebar-actions .btn { width: 100%; }
+  .topbar { padding: 12px 14px; gap: 8px; }
+  .screen-title { font-size: 21px; }
+  .pill { font-size: 11px; padding: 6px 10px; white-space: nowrap; }
+  .workspace { gap: 12px; }
+  .phone { padding: 0; background: transparent; border: none; box-shadow: none; }
+  .phone-screen { width: 100%; max-width: none; min-height: 0; border: none; border-radius: 0; padding: 0; overflow: visible; }
+  .screen-header { padding: 2px 4px 10px; }
+  .screen-content { min-height: 280px; padding: 12px 2px; }
+  .detail { padding: 14px; min-height: 0; }
+  .map-canvas { height: 240px; }
+  .kv { grid-template-columns: 110px 1fr; }
+  .toast { left: 12px; right: 12px; bottom: max(16px, env(safe-area-inset-bottom)); }
+  .btn, .nav-btn, .choice, .echo-item, .map-list-item { min-height: 44px; }
+  .actions .btn { flex: 1 1 140px; }
+}
+@media (max-width: 380px) {
+  .brand .muted { display: none; }
+  .stat .label { font-size: 10px; }
+  .kv { grid-template-columns: 1fr; gap: 2px; }
+}
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
