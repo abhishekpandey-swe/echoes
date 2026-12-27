@@ -17,3 +17,6 @@
 # Docs PNGs are served directly by GitHub Pages, which does not resolve LFS pointers.
 docs/**/*.png -filter -diff -merge -text
 docs/*.png -filter -diff -merge -text
+
+# Web app icons are bundled inside the Python wheel; store them inline, not as LFS pointers.
+src/echoes_cli/web/*.png -filter -diff -merge -text
