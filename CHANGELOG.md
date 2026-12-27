@@ -8,6 +8,10 @@ All notable changes to this project will be documented in this file.
 
 - Browser prototype keyboard focus and announcements improved in [PR #12](https://github.com/ambujbansal/echoes/pull/12) by [@YoussefChlih](https://github.com/YoussefChlih): focus moves to the echo detail heading after selection and responses, to the first enabled response choice after unlocking, echo-list focus rings sit inside the item, and toast announcements use `aria-atomic` and clear after hiding. Follow-up Firefox verification is tracked in #13.
 
+### Added
+
+- Minimal custom city pack in `examples/custom-pack/` plus README guidance for `--pack`, `ECHOES_PACK`, validation, browser usage, and licensing in [PR #14](https://github.com/ambujbansal/echoes/pull/14) by [@8Ashwinee](https://github.com/8Ashwinee) (closes #11).
+
 ## [v0.2.0] - 2026-12-20
 
 **Location-first browser map, geolocation, and accessibility**
