@@ -32,3 +32,5 @@ game/
 4. Implement the UI from `docs/wireframes/`.
 
 iOS builds require macOS + Xcode (or a Mac CI runner). See `docs/Echoes_Agile_Implementation_Plan.md` for the full plan.
+
+Before M2 native work starts (and only after M1's playtest gate passes), read [`docs/DEVICE_TEST_HARNESS.md`](../docs/DEVICE_TEST_HARNESS.md): it defines the physical device matrix, `MockRouteLocationProvider` contract (fed by `tools/mock_route.py` routes), and the proximity/permission/battery/non-AR fallback checklists every native build must pass.

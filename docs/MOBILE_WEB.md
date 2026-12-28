@@ -49,6 +49,30 @@ Open the generated `https://...` URL on the phone, then press **Use my location*
 
 Alternatives: deploy the static shell + proxy `/api/*` to a trusted HTTPS host, or use a self-signed certificate with a locally trusted CA on the phone (more setup). Avoid exposing port 8765 directly to the public internet — the prototype has no authentication and `/api/reset` is unauthenticated.
 
+### USB alternative: no public tunnel and no Wi-Fi exposure (Android)
+
+If the phone is connected to your computer by USB and you do not want to run a public tunnel or listen on LAN, use Android `adb reverse` (requires [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) installed on the PC and USB debugging enabled on the phone):
+
+```text
+py serve.py --host 127.0.0.1 --port 8765
+```
+
+In a second terminal:
+
+```text
+adb reverse tcp:8765 tcp:8765
+```
+
+On the phone, open `http://127.0.0.1:8765` in Chrome. Traffic goes over the USB cable only (server listens on loopback only), and browsers treat `http://127.0.0.1` as a secure context, so real GPS and the service worker work without HTTPS certificates. Remove the mapping afterward with `adb reverse --remove tcp:8765`.
+
+To test repeatable routes rather than physical walking, generate a route and drive the coordinates through desktop Chrome (`chrome://inspect` -> Inspect phone tab -> More tools -> Sensors -> Location) or a mock-location app:
+
+```text
+py tools/mock_route.py content/city-packs/pilot-city
+```
+
+Full proximity, permission, battery, and fallback checklists: [`DEVICE_TEST_HARNESS.md`](DEVICE_TEST_HARNESS.md). (Note: `adb` and a physical Android phone are not attached to the development machine at the moment, so the USB procedure is documented standard Android behavior and has not yet been executed here; the host-side route generator/replay is automated and tested.)
+
 ## 3. Install it as an app
 
 - **Android (Chrome):** open the HTTPS URL → menu (⋮) → **Install app** / **Add to Home screen**.
@@ -74,7 +98,7 @@ Report confusing UX, small-screen layout issues, or GPS accuracy findings in [Di
 
 | Symptom | Fix |
 |---|---|
-| "Real GPS needs HTTPS" | Use step 2's tunnel; `http://<LAN-IP>` cannot provide geolocation on mobile. |
+| "Real GPS needs HTTPS" | Use step 2's tunnel (remote testers) or the USB `adb reverse` + `http://127.0.0.1:8765` method (USB-tethered phone); `http://<LAN-IP>` cannot provide geolocation on mobile. |
 | Phone cannot reach `http://<PC-IP>:8765` | Same Wi-Fi? Firewall allowing Python on private networks? Server started with `--host 0.0.0.0`? |
 | Location permission denied | Tap the lock/site-settings icon in the browser and allow location, or use **Demo visit**. |
 | Accuracy too low / "needs ≤40 m" | Wait for a better GPS fix outdoors or use **Demo visit**; the server always enforces the radius. |

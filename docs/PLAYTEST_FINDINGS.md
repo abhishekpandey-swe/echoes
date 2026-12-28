@@ -34,7 +34,7 @@
 >
 > If you try it, I'd love 5 minutes of honest feedback: where you got stuck, whether the GPS or demo visit worked, whether the story made you want echo 6, and anything that felt like a chore. No pressure to finish all five — stopping points are the most useful data.
 
-*Prerequisite for real GPS: an HTTPS URL for the local server (e.g. `cloudflared tunnel --url http://127.0.0.1:8765`); plain LAN HTTP supports demo visit only.*
+*Prerequisite for real GPS for remote testers: an HTTPS URL for the local server (e.g. `cloudflared tunnel --url http://127.0.0.1:8765` run by the person hosting the server); plain LAN HTTP supports demo visit only. For **your own phone connected to your computer by USB**, no tunnel or LAN exposure is needed: run `py serve.py --host 127.0.0.1 --port 8765` and `adb reverse tcp:8765 tcp:8765`, then open `http://127.0.0.1:8765` (loopback is a secure context). Repeatable simulated GPS coordinates/routes are available from `py tools/mock_route.py` — see [`DEVICE_TEST_HARNESS.md`](DEVICE_TEST_HARNESS.md).*
 
 ---
 
@@ -42,7 +42,7 @@
 
 Fill one row per playtester. Keep quotes verbatim; note the exact step where someone stopped.
 
-| # | Device / browser | GPS mode (HTTPS / demo) | Echoes completed | Where they stopped | Accuracy / friction notes | Wants echo 6? | Verbatim highlight |
+| # | Device / browser | GPS mode (HTTPS / USB loopback / mock route / demo) | Echoes completed | Where they stopped | Accuracy / friction notes | Wants echo 6? | Verbatim highlight |
 |---|---|---|---|---|---|---|---|
 | 1 | | | | | | | |
 | 2 | | | | | | | |

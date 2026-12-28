@@ -29,7 +29,7 @@ These need product judgment, private access, or hardware — not ideal for a fir
 | Issue | Milestone | Task | Why it matters | Done when |
 |---|---|---|---|---|
 | [#19](https://github.com/ambujbansal/echoes/issues/19) | M1 gate | Run real-world playtests of v0.2.2 and record go/no-go evidence ([tracker](PLAYTEST_FINDINGS.md)) | The decision that determines whether M2 is worth starting | 5+ real-device reports + explicit proceed/adjust/pivot decision |
-| [#20](https://github.com/ambujbansal/echoes/issues/20) | M2 readiness | Physical Android device + GPS/AR test harness plan | Emulator GPS/AR can't validate the real loop | Named device + repeatable mock-route and fallback test procedure |
+| [#20](https://github.com/ambujbansal/echoes/issues/20) | M2 readiness | Name physical Android device & execute on-device checks ([harness doc](DEVICE_TEST_HARNESS.md) + `tools/mock_route.py` ready) | Emulator GPS/AR can't validate the real loop | Named physical device in device matrix + mock-route and fallback checklists executed on it (host HTTP mock-route replay already verified) |
 
 ## Not opened yet (gated on earlier milestones)
 

@@ -16,7 +16,7 @@ You inherit an old phone that still receives messages from 1998 — echoes from 
 > **Status:** Playable local prototype (CLI + browser). Core game logic is tested and content-driven; Unity mobile client is the next build target.
 
 <!-- status:start -->
-**Current release:** [v0.2.2](https://github.com/ambujbansal/echoes/releases/tag/v0.2.2) · **Tests:** 97 passing · **Pilot pack:** 5 echoes / 5 locations · [Changelog](CHANGELOG.md)
+**Current release:** [v0.2.2](https://github.com/ambujbansal/echoes/releases/tag/v0.2.2) · **Tests:** 106 passing · **Pilot pack:** 5 echoes / 5 locations · [Changelog](CHANGELOG.md)
 <!-- status:end -->
 
 ## Quickstart
@@ -67,7 +67,7 @@ The browser prototype is an installable PWA with a responsive small-screen layou
 py serve.py --host 0.0.0.0 --port 8765
 ```
 
-Open `http://<your-PC-IP>:8765` on the same Wi-Fi for demo play, or put the server behind an HTTPS tunnel (`cloudflared tunnel --url http://127.0.0.1:8765`) for real phone GPS — browsers block geolocation on plain LAN HTTP. See the [mobile web playtest guide](docs/MOBILE_WEB.md) for install steps, HTTPS options, and a phone checklist.
+Open `http://<your-PC-IP>:8765` on the same Wi-Fi for demo play, or put the server behind an HTTPS tunnel (`cloudflared tunnel --url http://127.0.0.1:8765`) for real phone GPS — browsers block geolocation on plain LAN HTTP. If the phone is plugged in over USB, `adb reverse tcp:8765 tcp:8765` with `--host 127.0.0.1` works without any tunnel or Wi-Fi exposure. See the [mobile web playtest guide](docs/MOBILE_WEB.md) for install steps, HTTPS/USB options, and a phone checklist.
 
 ### 17-second walkthrough
 
@@ -188,7 +188,7 @@ src/echoes_core/      # engine-agnostic game rules (scheduler, unlocks, tone/end
 src/echoes_cli/       # CLI, local web server, and browser UI assets
 content/              # content schemas and pilot city pack
 examples/             # example custom city packs
-tools/                # content validation and demo/social asset generators
+tools/                # content validation, mock GPS route harness, and asset generators
 docs/                 # GDD, brief, agile plan, wireframes, GitHub Pages landing page
 game/                 # planned Unity client placeholder (see game/README.md)
 backend/              # planned optional backend placeholder (see backend/README.md)
@@ -208,6 +208,18 @@ py tools/sync_status.py --check
 On macOS or Linux, replace `py` with `python3`. The asset generators in `tools/` need Pillow (`py -m pip install -r requirements-dev.txt`). CI also runs `py tools/sync_status.py --check` so release, test, and content counts stay aligned with `CHANGELOG.md`, pytest, and the pilot pack.
 
 The Python core is intentionally deterministic and engine-agnostic so it can be ported to Unity C# for the mobile client.
+
+### Mock GPS routes & device test harness
+
+Generate a repeatable 8-point approach/departure route through any echo's location (as a table for Chrome DevTools Sensors, JSON, or timed GPX for Android mock-location apps), or replay it live against a running local server to verify in-radius unlocks and out-of-radius rejections:
+
+```text
+py tools/mock_route.py content/city-packs/pilot-city
+py tools/mock_route.py content/city-packs/pilot-city --format gpx --out route.gpx
+py tools/mock_route.py content/city-packs/pilot-city --replay http://127.0.0.1:8765
+```
+
+Replay against a disposable save (`py serve.py --host 127.0.0.1 --port 8765 --save .local/mock_test_save.json`) so you don't modify a real playtest save. Proximity, permission/accuracy/staleness, battery, and non-AR fallback checklists — and the current physical-device status — are in [`docs/DEVICE_TEST_HARNESS.md`](docs/DEVICE_TEST_HARNESS.md).
 
 ## Roadmap
 

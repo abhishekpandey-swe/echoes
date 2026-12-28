@@ -30,7 +30,7 @@ M3  Proof of product        ->  M4  Proof of business & scale
 - A playable pilot pack and a low-friction way to run it (CLI + browser + phone-installable web app).
 - Real-world playtesting with people outside the project: can they complete the loop, do they understand the rules without explanation, and do they want the next echo?
 
-**Current state:** Engineering complete and open-sourced (v0.2.2, 97 tests, 5-echo pilot pack, custom-pack example, mobile-web PWA with HTTPS GPS guidance). **Real-world validation has not happened yet** — this is the active gap.
+**Current state:** Engineering complete and open-sourced (v0.2.2, 106 tests, 5-echo pilot pack, custom-pack example, mobile-web PWA with HTTPS GPS guidance). **Real-world validation has not happened yet** — this is the active gap.
 
 **Key risk:** "Playable" is not the same as "validated." Friction (permissions, GPS accuracy indoors/downtown, physical travel, daily pacing) or weak narrative pull can kill the premise before any native code is written.
 
@@ -46,7 +46,7 @@ M3  Proof of product        ->  M4  Proof of business & scale
 - Native location provider with 40 m proximity enforcement, accuracy/staleness handling, permission flow, and a debug location-spoof route for repeatable testing.
 - A memory reveal that works both in AR and through a mandatory non-AR fallback, with tokens and Archive persisting across restarts.
 
-**Current state:** Not started. `game/` is a scoped placeholder; Unity is not installed on the development machine. The Python core and browser location loop de-risk the rules and UX, but not device behavior.
+**Current state:** Not started. `game/` is a scoped placeholder; Unity is not installed on the development machine. The Python core and browser location loop de-risk the rules and UX, but not device behavior. The device/GPS/AR fallback test plan and host-side mock-route generator/replay are ready ([`DEVICE_TEST_HARNESS.md`](DEVICE_TEST_HARNESS.md), `tools/mock_route.py`); a named physical Android test device is still missing.
 
 **Key risk:** Device realities are the unproven part — a physical Android test device is needed; emulator GPS and AR are not reliable substitutes.
 
@@ -97,6 +97,7 @@ M3  Proof of product        ->  M4  Proof of business & scale
 
 - **Current release and working features:** [`../README.md`](../README.md), [`../CHANGELOG.md`](../CHANGELOG.md)
 - **Phone playtesting today:** [`MOBILE_WEB.md`](MOBILE_WEB.md)
+- **Device, GPS & AR fallback test harness:** [`DEVICE_TEST_HARNESS.md`](DEVICE_TEST_HARNESS.md) (`tools/mock_route.py`)
 - **M1 evidence tracker and recruitment copy:** [`PLAYTEST_FINDINGS.md`](PLAYTEST_FINDINGS.md)
 - **Detailed sprint/execution plan and risk register:** [`Echoes_Agile_Implementation_Plan.md`](Echoes_Agile_Implementation_Plan.md)
 - **Browser location loop design:** [`Phase_2_Location_Loop_Plan.md`](Phase_2_Location_Loop_Plan.md)
