@@ -1,8 +1,26 @@
 # Open Source + GitHub Plan
 
-## Target model
+## Target model (decided: open-source core + separate official mobile app)
 
-**Recommended:** Fully free and open-source. No IAP/paywall in the public build. No ads, no consumables, no energy. Optional donations via GitHub Sponsors/Ko-fi/itch.io.
+This repository is the **open-source core and community platform**. A future **separate official commercial mobile app** may monetize native mobile polish and the full official story, but never by locking or relicensing what is in this repository.
+
+### Free and open-source forever in this repository
+
+- **Code and tooling (MIT):** the Python engine (`src/echoes_core/`, `src/echoes_cli/`), CLI/browser/PWA prototype, Unity C# client code added to this repo (`game/`), validators, and `tools/`.
+- **Original narrative, city packs, docs, and art (CC BY 4.0):** the 5-echo pilot pack, `examples/custom-pack/`, community-contributed packs, design docs, and wireframes.
+- **No paywall, IAP, ads, consumables, or energy** in this repository's prototype. Packs loaded via `--pack` or `ECHOES_PACK` run offline with no account and no entitlement check.
+- **Nothing merged here is relicensed or locked later.** Contributors keep copyright in their CC BY 4.0 work, and CC BY 4.0 already permits commercial reuse by anyone with attribution and indication of changes.
+- Optional donations via GitHub Sponsors/Ko-fi/itch.io may be enabled for the OSS project.
+
+### Separate official commercial mobile app (M4-gated, outside this repo's free build)
+
+| Aspect | Policy |
+|---|---|
+| What it is | An official Unity/AR Foundation mobile product packaging native presentation polish, the full **60-echo official campaign**, and optional account/cloud-sync services. |
+| Business model | **One-time purchase unlock** (planned at echo 15) with **restore purchases** and **no ads, no consumables, no energy**. |
+| What is NOT open-licensed | Official commercial campaign content beyond the CC BY 4.0 packs is proprietary to that app and **does not belong in `content/` in this repo**. Proprietary store/service backend operations belong to the official app. |
+| Relationship to this repo | May reuse MIT code and CC BY 4.0 packs from this repo under those licenses (with attribution). Its paid gate applies only to its own proprietary content/features, never to the OSS prototype. |
+| Gate | Backend/IAP/60-echo production work for the official app still **must not start until M3 (15-echo vertical slice) passes** on real devices. |
 
 ## Licensing
 

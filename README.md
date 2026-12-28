@@ -179,7 +179,7 @@ On macOS/Linux use `python3 -m pip install -e .`.
 
 ![Wireframe overview](docs/wireframes/00_overview.png)
 
-More: [Inbox](docs/wireframes/01_inbox.png) · [Map](docs/wireframes/02_map.png) · [AR reveal](docs/wireframes/03_ar_reveal.png) · [Response](docs/wireframes/04_echo_response.png) · [Archive](docs/wireframes/05_archive.png) · [Paywall concept](docs/wireframes/06_paywall.png)
+More: [Inbox](docs/wireframes/01_inbox.png) · [Map](docs/wireframes/02_map.png) · [AR reveal](docs/wireframes/03_ar_reveal.png) · [Response](docs/wireframes/04_echo_response.png) · [Archive](docs/wireframes/05_archive.png) · [Paywall concept (official app only)](docs/wireframes/06_paywall.png)
 
 ## Project structure
 
@@ -240,6 +240,12 @@ Contributions are welcome — especially playtesting feedback, narrative/content
 Thanks to [@Song-d-s](https://github.com/Song-d-s) for the first merged community contribution: [`--json` output for `list`](https://github.com/ambujbansal/echoes/pull/6), and to [@YoussefChlih](https://github.com/YoussefChlih) for [keyboard focus management and toast announcements](https://github.com/ambujbansal/echoes/pull/12) in the browser prototype.
 
 Community city packs are welcome under the [remix FAQ](CONTRIBUTING.md#can-i-remix-or-publish-my-own-city-pack). Contributed packs and credits will be listed here and on the landing page as they land.
+
+## Open-source & commercial boundary
+
+- **Free and open-source forever in this repo:** the engine, CLI/browser/mobile-web prototype, Unity C# code added here, tools, pilot pack, and community packs stay under MIT / CC BY 4.0. There is **no paywall, IAP, ads, or entitlement check** in this repo's builds, and nothing merged here gets relicensed.
+- **Separate official mobile app (M4-gated):** a future official Unity mobile product may charge a **one-time purchase** (planned at echo 15, with restore, no ads or consumables) for native mobile polish, the proprietary **60-echo official campaign**, and optional cloud sync. Those commercial campaign files and service operations live outside this repo's open license grant.
+- Full policy: [Open Source + GitHub Plan](docs/OPEN_SOURCE_GITHUB_PLAN.md#target-model-decided-open-source-core--separate-official-mobile-app) and [CONTRIBUTING.md](CONTRIBUTING.md#will-my-contribution-be-put-behind-a-paywall-or-relicensed).
 
 ## License
 

@@ -68,11 +68,11 @@ M3  Proof of product        ->  M4  Proof of business & scale
 
 **Question:** Can the full game ship and sustain itself across content, platforms, and operations?
 
-**Goal:** Turn the validated vertical slice into a release-quality product.
+**Goal:** Turn the validated vertical slice into a release-quality **separate official mobile app** alongside the permanently free open-source core.
 
 **What "done" looks like:**
-- Backend for scheduling/sync/entitlements with local-first behavior (offline play unaffected by outages).
-- One-time purchase gate at echo 15 with restore, no ads or consumables.
+- Optional backend for the official app's sync/entitlements with local-first behavior (offline play for already-unlocked content unaffected by outages). The open-source prototype in this repo never requires a backend or entitlement check.
+- In the **separate official mobile app only**: one-time purchase gate at echo 15 with restore, no ads or consumables, and a proprietary 60-echo official campaign kept outside this repo's CC BY 4.0 content. Everything merged into this repo stays MIT/CC BY 4.0 and free.
 - Complete content: 60 echoes across 5 districts, tone-driven flags, all 5 endings reachable by deterministic test profiles, art/audio integrated.
 - Hardening: device matrix, GPS/battery profiling, privacy disclosures, crash/analytics, store submission readiness.
 - Android release candidate first; iOS build via Mac CI/TestFlight once that infrastructure exists.
@@ -84,12 +84,12 @@ M3  Proof of product        ->  M4  Proof of business & scale
 ## Decision rules that govern the path
 
 1. **Validate before building.** Real-device, real-location playtesting of the existing web prototype comes before committing to the Unity port. The cheapest experiment that can change the plan should run first.
-2. **M3 gates M4.** No backend, IAP, or 60-echo production until the 15-echo slice has been played and validated by real users.
+2. **M3 gates M4.** No commercial backend, IAP, or 60-echo official campaign production until the 15-echo slice has been played and validated by real users.
 3. **Android-first.** iOS waits until Mac CI/Xcode is available; platform abstractions keep the door open without paying the cost early.
 4. **Fallbacks are first-class.** The non-AR reveal and demo visit / accessible text alternatives are real features, not afterthoughts — they cover camera refusal, low light, poor GPS, and accessibility.
 5. **Content runs in parallel, not as a tail.** Narrative, location QA, art, and tone/ending coverage advance alongside engineering once M2 is underway; they are the long pole at scale.
-6. **Decide the open-source/commercial boundary deliberately.** The public build is free and open-source (MIT code/tooling, CC BY 4.0 content, no paywall); the original design includes a paid mobile unlock. Clarify whether the OSS repo is the reference implementation and community city-pack platform for a separate commercial app before monetization work begins.
-7. **Quality gates are non-negotiable at M3/M4.** No beta or release if save migration, GPS unlock, AR fallback, purchase restore, or privacy disclosures regress.
+6. **Open-source core + separate official commercial app (decided).** This repository is permanently free and open-source (code/tooling MIT, original content/docs/art CC BY 4.0, no paywall/IAP/ads/consumables in this repo's builds, and nothing merged here gets relicensed). A **separate official Unity mobile app** may charge a one-time purchase (planned at echo 15, with restore, no ads/consumables) for native mobile polish, a proprietary 60-echo official campaign (kept outside this repo), and optional sync services. It may reuse MIT/CC BY 4.0 work from this repo under those licenses with attribution. Full policy: [`OPEN_SOURCE_GITHUB_PLAN.md`](OPEN_SOURCE_GITHUB_PLAN.md#target-model-decided-open-source-core--separate-official-mobile-app).
+7. **Quality gates are non-negotiable at M3/M4.** No beta or release (including the official app's commercial build) if save migration, GPS unlock, AR fallback, purchase restore (where applicable), or privacy disclosures regress.
 
 ---
 

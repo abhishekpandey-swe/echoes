@@ -8,6 +8,10 @@ All notable changes to this project will be documented in this file.
 
 - Content validator hardening ([#18](https://github.com/ambujbansal/echoes/issues/18)): type/schema checks (non-empty narrative strings, finite coordinates in range, positive finite radii, integer `day_index`/`act >= 1` with booleans rejected, string `flags`), unique choice IDs per echo, exactly one choice per tone (`comfort`/`confront`/`silence`), and schedule reachability rules (`day_index` contiguous from 1, matching `GameSession` day advancement). Malformed JSON or missing pack files now raise `ContentError` and exit cleanly with actionable messages instead of tracebacks. Reference schemas updated and documented in `content/schemas/README.md`; CI validates both the pilot pack and `examples/custom-pack/`.
 
+### Changed
+
+- Settled and documented the open-source vs. commercial boundary ([#21](https://github.com/ambujbansal/echoes/issues/21)): this repo (engine, prototype, tools, pilot/community packs) stays MIT/CC BY 4.0 forever with no paywall or entitlement check and nothing relicensed; a separate official mobile app (outside this repo) may sell a one-time unlock at echo 15 (with restore, no ads/consumables) for native polish, a proprietary 60-echo official campaign, and optional sync, still gated on M3. Consistent policy across `README.md`, `CONTRIBUTING.md`, `docs/OPEN_SOURCE_GITHUB_PLAN.md`, `docs/MILESTONES.md` rule 6, `game/README.md`, and `backend/README.md`.
+
 ## [v0.2.2] - 2026-12-27
 
 **Community polish, custom pack example, contributor automation, and mobile-web PWA**

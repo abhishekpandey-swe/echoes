@@ -30,7 +30,6 @@ These need product judgment, private access, or hardware — not ideal for a fir
 |---|---|---|---|---|
 | [#19](https://github.com/ambujbansal/echoes/issues/19) | M1 gate | Run real-world playtests of v0.2.2 and record go/no-go evidence ([tracker](PLAYTEST_FINDINGS.md)) | The decision that determines whether M2 is worth starting | 5+ real-device reports + explicit proceed/adjust/pivot decision |
 | [#20](https://github.com/ambujbansal/echoes/issues/20) | M2 readiness | Physical Android device + GPS/AR test harness plan | Emulator GPS/AR can't validate the real loop | Named device + repeatable mock-route and fallback test procedure |
-| [#21](https://github.com/ambujbansal/echoes/issues/21) | M4 prep | Decide and document open-source vs. commercial boundary | Must be settled before backend/IAP work | One consistent public statement across README/plan/CONTRIBUTING |
 
 ## Not opened yet (gated on earlier milestones)
 
@@ -38,7 +37,7 @@ Do not create these issues until their prerequisite gate clears — that is what
 
 - **M2 — C# port of `src/echoes_core/` + native `ILocationProvider`:** blocked on #4 (Unity scaffold) and #20 (device harness).
 - **M3 — 15-echo Act I pack, deduction minigame, scheduler/DST edge cases, closed beta:** blocked on M1 go/no-go evidence (#19).
-- **M4 — Backend/sync, purchase gate, 60 echoes / 5 endings, Android RC, iOS Mac CI:** blocked on M3 beta validation.
+- **M4 (separate official mobile app) — sync/entitlement backend, purchase gate, 60-echo official campaign (5 endings), Android RC, iOS Mac CI:** blocked on M3 beta validation. Boundary policy is settled (#21; see [MILESTONES.md](MILESTONES.md) rule 6 and [OPEN_SOURCE_GITHUB_PLAN.md](OPEN_SOURCE_GITHUB_PLAN.md#target-model-decided-open-source-core--separate-official-mobile-app)); proprietary commercial campaign content stays outside this repo.
 
 ---
 

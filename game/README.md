@@ -2,6 +2,8 @@
 
 **Scope:** placeholder for the planned Unity 2022 LTS + AR Foundation mobile client (iOS/Android) — no Unity project has been created yet.
 
+**Licensing & boundary:** C# client code committed under `game/` is MIT, and packs loaded from `content/` or via `ECHOES_PACK` are open (CC BY 4.0) and playable with no paywall in this repo. A separate official commercial mobile app (native polish, proprietary 60-echo official campaign, optional sync) may exist outside this grant and charge a one-time unlock at M4 — see [`docs/OPEN_SOURCE_GITHUB_PLAN.md`](../docs/OPEN_SOURCE_GITHUB_PLAN.md#target-model-decided-open-source-core--separate-official-mobile-app).
+
 ## Planned layout
 
 ```text
