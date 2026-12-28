@@ -30,7 +30,7 @@ M3  Proof of product        ->  M4  Proof of business & scale
 - A playable pilot pack and a low-friction way to run it (CLI + browser + phone-installable web app).
 - Real-world playtesting with people outside the project: can they complete the loop, do they understand the rules without explanation, and do they want the next echo?
 
-**Current state:** Engineering complete and open-sourced (v0.2.2, 28 tests, 5-echo pilot pack, custom-pack example, mobile-web PWA with HTTPS GPS guidance). **Real-world validation has not happened yet** — this is the active gap.
+**Current state:** Engineering complete and open-sourced (v0.2.2, 97 tests, 5-echo pilot pack, custom-pack example, mobile-web PWA with HTTPS GPS guidance). **Real-world validation has not happened yet** — this is the active gap.
 
 **Key risk:** "Playable" is not the same as "validated." Friction (permissions, GPS accuracy indoors/downtown, physical travel, daily pacing) or weak narrative pull can kill the premise before any native code is written.
 

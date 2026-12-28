@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-from echoes_core.content import load_city_pack, resolve_pack_dir, validate_pack
+from echoes_core.content import ContentError, load_city_pack, resolve_pack_dir, validate_pack
 from echoes_core.progress import ProgressError
 from echoes_core.save import load_state, save_state
 from echoes_core.session import GameSession
@@ -51,7 +51,10 @@ def _location_views(session: GameSession) -> list[dict]:
 
 
 def build_handler(pack_dir: str | None, save_path: str):
-    pack = load_city_pack(resolve_pack_dir(pack_dir))
+    try:
+        pack = load_city_pack(resolve_pack_dir(pack_dir))
+    except ContentError as e:
+        raise SystemExit(f"Invalid content: {e}") from e
     errors = validate_pack(pack)
     if errors:
         raise SystemExit("Invalid content: " + "; ".join(errors))

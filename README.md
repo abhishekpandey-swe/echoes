@@ -16,7 +16,7 @@ You inherit an old phone that still receives messages from 1998 — echoes from 
 > **Status:** Playable local prototype (CLI + browser). Core game logic is tested and content-driven; Unity mobile client is the next build target.
 
 <!-- status:start -->
-**Current release:** [v0.2.2](https://github.com/ambujbansal/echoes/releases/tag/v0.2.2) · **Tests:** 28 passing · **Pilot pack:** 5 echoes / 5 locations · [Changelog](CHANGELOG.md)
+**Current release:** [v0.2.2](https://github.com/ambujbansal/echoes/releases/tag/v0.2.2) · **Tests:** 97 passing · **Pilot pack:** 5 echoes / 5 locations · [Changelog](CHANGELOG.md)
 <!-- status:end -->
 
 ## Quickstart
@@ -100,7 +100,7 @@ From the repository root, run:
 py tools/validate_content.py examples/custom-pack
 ```
 
-A successful validation reports the pack directory and the number of locations and echoes.
+A successful validation reports the pack directory and the number of locations and echoes. Invalid packs exit with code `1` and actionable messages (never a JSON traceback). Validation checks JSON structure, unique IDs and `day_index` values, valid coordinates and positive radii, `location_id` references, non-empty narrative text, **exactly one choice per tone** (`comfort`, `confront`, `silence`), and **contiguous `day_index` values starting at 1** (required because saves advance `current_day_index` by completing the current day's echo). Full rules and reference schemas: [`content/schemas/README.md`](content/schemas/README.md). CI validates both the pilot pack and `examples/custom-pack/`.
 
 **2. Load it with the CLI**
 

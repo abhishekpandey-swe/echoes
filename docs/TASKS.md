@@ -18,7 +18,6 @@ Small, self-contained tasks — no Unity install or private infrastructure requi
 | [#15](https://github.com/ambujbansal/echoes/issues/15) | M1 | Create a phone playtest kit and collect first real-device reports | Turns "is it fun?" into observable evidence | Reusable non-technical prompt/form + 2+ real-device reports |
 | [#16](https://github.com/ambujbansal/echoes/issues/16) | M1/M3 | Contribute a second, real-world 3-echo city pack | Proves `ECHOES_PACK` works for real neighborhoods | Validated pack, CLI + browser load, license/attribution notes |
 | [#17](https://github.com/ambujbansal/echoes/issues/17) | M2 prep | Write a docs-only Unity C# porting checklist | Makes the Python→C# port turnkey; no Unity needed | Module/test mapping to `game/Assets/` covering all core rules |
-| [#18](https://github.com/ambujbansal/echoes/issues/18) | M1/M3 | Strengthen `tools/validate_content.py` rules and tests | Prevents broken packs as content scales to 15+ echoes | New checks reject broken fixtures; pilot + example pass |
 | [#4](https://github.com/ambujbansal/echoes/issues/4) | M2 | Scaffold the Unity 2022 LTS project in `game/` | Unblocks the native client (needs Unity + Android module) | Editor/Android CI build boots, loads 1 echo, save round-trips |
 
 > Note: #4 is the one community task that requires Unity installed locally. If nobody with Unity picks it up, it moves to the owner bucket.

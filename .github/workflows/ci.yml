@@ -21,8 +21,10 @@ jobs:
         env:
           PYTHONPATH: src
         run: python -m pytest -q
-      - name: Validate pilot content
-        run: python tools/validate_content.py content/city-packs/pilot-city
+      - name: Validate bundled and example content packs
+        run: |
+          python tools/validate_content.py content/city-packs/pilot-city
+          python tools/validate_content.py examples/custom-pack
       - name: Check docs status counts
         run: python tools/sync_status.py --check
       - name: Install package and smoke-test console script

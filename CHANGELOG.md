@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Content validator hardening ([#18](https://github.com/ambujbansal/echoes/issues/18)): type/schema checks (non-empty narrative strings, finite coordinates in range, positive finite radii, integer `day_index`/`act >= 1` with booleans rejected, string `flags`), unique choice IDs per echo, exactly one choice per tone (`comfort`/`confront`/`silence`), and schedule reachability rules (`day_index` contiguous from 1, matching `GameSession` day advancement). Malformed JSON or missing pack files now raise `ContentError` and exit cleanly with actionable messages instead of tracebacks. Reference schemas updated and documented in `content/schemas/README.md`; CI validates both the pilot pack and `examples/custom-pack/`.
+
 ## [v0.2.2] - 2026-12-27
 
 **Community polish, custom pack example, contributor automation, and mobile-web PWA**
