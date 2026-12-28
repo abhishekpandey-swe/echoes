@@ -6,21 +6,21 @@
 
 ---
 
-## Ask the community for help (unassigned, `help wanted`)
+## Ask the community for help (`help wanted`)
 
-Small, self-contained tasks — no Unity install or private infrastructure required. Contributors comment with a short plan before assignment (see [CONTRIBUTING.md](../CONTRIBUTING.md)).
+Small, self-contained tasks — no private infrastructure required (all except #4 need no Unity install). Contributors comment with a short plan before assignment (see [CONTRIBUTING.md](../CONTRIBUTING.md)). Default is one active starter assignment per person.
 
 | Issue | Milestone | Task | Why it matters | Done when |
 |---|---|---|---|---|
-| [#13](https://github.com/ambujbansal/echoes/issues/13) | M1/M2 | Verify keyboard navigation and focus flow in **Firefox** | Chromium + CI passed; cross-browser accessibility is still unverified | Firefox version/OS + pass/fail notes for the checklist |
-| [#5](https://github.com/ambujbansal/echoes/issues/5) | M1 | Add a short browser walkthrough GIF to README (assigned; awaiting plan) | Lowers the barrier to trying the prototype | GIF recorded and linked; README updated |
-| [#2](https://github.com/ambujbansal/echoes/issues/2) | M1/M3 | Draft Echo #6 narrative outline and 3-tone response choices | Grows the story beyond the 5-echo pilot | Location from `locations.json`, beats, 3 tones, validated pack |
-| [#15](https://github.com/ambujbansal/echoes/issues/15) | M1 | Create a phone playtest kit and collect first real-device reports | Turns "is it fun?" into observable evidence | Reusable non-technical prompt/form + 2+ real-device reports |
-| [#16](https://github.com/ambujbansal/echoes/issues/16) | M1/M3 | Contribute a second, real-world 3-echo city pack | Proves `ECHOES_PACK` works for real neighborhoods | Validated pack, CLI + browser load, license/attribution notes |
-| [#17](https://github.com/ambujbansal/echoes/issues/17) | M2 prep | Write a docs-only Unity C# porting checklist | Makes the Python→C# port turnkey; no Unity needed | Module/test mapping to `game/Assets/` covering all core rules |
-| [#4](https://github.com/ambujbansal/echoes/issues/4) | M2 | Scaffold the Unity 2022 LTS project in `game/` | Unblocks the native client (needs Unity + Android module) | Editor/Android CI build boots, loads 1 echo, save round-trips |
+| [#13](https://github.com/ambujbansal/echoes/issues/13) | M1/M2 | Verify keyboard navigation and focus flow in **Firefox** (unassigned) | Chromium + CI passed; cross-browser accessibility is still unverified | Firefox version/OS + pass/fail notes for the checklist |
+| [#5](https://github.com/ambujbansal/echoes/issues/5) | M1 | Add a short browser walkthrough GIF to README (**assigned to @abhishekpandey-swe**, plan approved) | Lowers the barrier to trying the prototype | GIF recorded and linked; README updated |
+| [#2](https://github.com/ambujbansal/echoes/issues/2) | M1/M3 | Draft Echo #6 narrative outline and 3-tone response choices (unassigned) | Grows the story beyond the 5-echo pilot | Location from `locations.json`, beats, 3 tones, validated pack |
+| [#15](https://github.com/ambujbansal/echoes/issues/15) | M1 | Create a phone playtest kit and collect first real-device reports (unassigned) | Turns "is it fun?" into observable evidence | Reusable non-technical prompt/form + 2+ real-device reports |
+| [#16](https://github.com/ambujbansal/echoes/issues/16) | M1/M3 | Contribute a second, real-world 3-echo city pack (unassigned) | Proves `ECHOES_PACK` works for real neighborhoods | Validated pack, CLI + browser load, license/attribution notes |
+| [#17](https://github.com/ambujbansal/echoes/issues/17) | M2 prep | Write a docs-only Unity C# porting checklist (**reserved for @8Ashwinee**; formal assignment pending their comment on #17) | Makes the Python→C# port turnkey; no Unity needed | Module/test mapping to `game/Assets/` covering all core rules |
+| [#4](https://github.com/ambujbansal/echoes/issues/4) | M2 (after M1 gate) | Scaffold the Unity 2022 LTS project in `game/` (unassigned; **requires Unity 2022 LTS + Android module locally and M1 go/no-go**) | Unblocks the native client once M1 validates the game loop | Editor/Android CI build boots, loads 1 echo, save round-trips |
 
-> Note: #4 is the one community task that requires Unity installed locally. If nobody with Unity picks it up, it moves to the owner bucket.
+> Note: #4 is not a starter task — it requires Unity installed locally and waits on the M1 playtest gate (#19). #17 is held for @8Ashwinee so their plan is not duplicated; others should pick from #2, #13, #15, or #16.
 
 ## Pick up ourselves (owner/core)
 
@@ -35,7 +35,7 @@ These need product judgment, private access, or hardware — not ideal for a fir
 
 Do not create these issues until their prerequisite gate clears — that is what keeps scope from expanding too early.
 
-- **M2 — C# port of `src/echoes_core/` + native `ILocationProvider`:** blocked on #4 (Unity scaffold) and #20 (device harness).
+- **M2 — C# port of `src/echoes_core/` + native `ILocationProvider`:** blocked on M1 go/no-go evidence (#19), #4 (Unity scaffold), and #20 (physical device + on-device harness checks).
 - **M3 — 15-echo Act I pack, deduction minigame, scheduler/DST edge cases, closed beta:** blocked on M1 go/no-go evidence (#19).
 - **M4 (separate official mobile app) — sync/entitlement backend, purchase gate, 60-echo official campaign (5 endings), Android RC, iOS Mac CI:** blocked on M3 beta validation. Boundary policy is settled (#21; see [MILESTONES.md](MILESTONES.md) rule 6 and [OPEN_SOURCE_GITHUB_PLAN.md](OPEN_SOURCE_GITHUB_PLAN.md#target-model-decided-open-source-core--separate-official-mobile-app)); proprietary commercial campaign content stays outside this repo.
 
